@@ -165,7 +165,8 @@ private struct SettingsRowView: View {
         case .instructions: InstructionsButton()
         case .modelSpeed:
             Picker(row.title, selection: $brain) {
-                Text("Fastest and cheapest: Haiku 5.5").tag(Brain.light)
+                Text("Fastest: Inkling on Cerebras, else Haiku 5.5").tag(Brain.instant)
+                Text("Fast and cheapest: Haiku 5.5").tag(Brain.light)
                 Text("Smartest: Opus 5.5 fast mode, costs the most").tag(Brain.deepAndFast)
                 Text("Opus 5.5").tag(Brain.deep)
                 Text("Sonnet 5.5 without thinking").tag(Brain.quick)

@@ -208,11 +208,15 @@ import os
             ? RequestConfig(system: Prompt.call(facts: memory.facts, instructions: Preferences.instructions), tools: [], brain: Preferences.brain)
             : RequestConfig(system: Prompt.system(facts: memory.facts, instructions: Preferences.instructions, job: job),
                             tools: Toolbox.tools(forBackground: job != nil), brain: Preferences.brain)
+        let express = Preferences.brain == .instant ? CerebrasClient(budget: Self.cerebrasBudget) { Credentials.cerebrasKey() } : nil
         let (events, feed) = AsyncStream<Agent.Event>.makeStream()
-        let agent = answeringCall ? Agent(client: client, config: config, hands: NoHands(), speaker: "Someone in the call") { feed.yield($0) }
-            : Agent(client: client, config: config, hands: hands) { feed.yield($0) }
+        let agent = answeringCall ? Agent(client: client, express: express, config: config, hands: NoHands(), speaker: "Someone in the call") { feed.yield($0) }
+            : Agent(client: client, express: express, config: config, hands: hands) { feed.yield($0) }
         return (agent, hands, events)
     }
+
+    /// The owner allows 4 dollars in all; scripts/live/cerebras.py counts in the same file. After that Claude answers everything.
+    private static let cerebrasBudget = Budget(limit: 4, file: .homeDirectory.appending(path: ".config/jarvis/cerebras-spent"))
 
     private static var serviceURL: URL {
         #if DEBUG

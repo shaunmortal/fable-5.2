@@ -1,7 +1,7 @@
 # Jarvis
 
 Bolo, aur Mac khud kaam kar de. Jarvis hamesha sunta hai, screen dekhta hai, aur mouse-keyboard se tumhare liye kaam karta hai.
-Video wale "Skydive" jaisa hi, par apne naam aur apni banayi artwork ke saath. Banaya: Ayush Kumar. Dimaag: Claude (default `claude-haiku-5-5`).
+Video wale "Skydive" jaisa hi, par apne naam aur apni banayi artwork ke saath. Banaya: Ayush Kumar. Dimaag: Cerebras par Inkling aur Qwen (sabse tez), aur saath mein Claude (`claude-haiku-5-5`).
 
 ## Chalu karna
 
@@ -16,6 +16,7 @@ Video wale "Skydive" jaisa hi, par apne naam aur apni banayi artwork ke saath. B
    | Screen Recording | Screen dekhne ke liye. Iske baad Jarvis ek baar band karke kholo |
    | Speech model | Apple ka model. English/Hinglish wala is Mac par pehle se hai |
    | Claude account | Terminal mein `ant auth login`, ya Settings mein API key, ya `Jarvis.app` ke paas `.env` file mein `ANTHROPIC_API_KEY=...` |
+   | Cerebras (checklist mein nahi, chaho to) | Usi `.env` file mein `CEREBRAS_API_KEY=...`. Iske bina sab kuch Claude karta hai |
 3. `⌃Space` dabao aur bolo. Dobara `⌃Space` se band.
 4. Chaho to System Settings → Privacy & Security → **Full Disk Access** mein Jarvis daal do; tab Desktop/Documents ke liye alag se nahi poochega.
    Kisi app ko AppleScript se chalane ki permission ("Jarvis wants to control Chrome") macOS har app ke liye ek baar poochta hai.
@@ -53,12 +54,14 @@ Video wale "Skydive" jaisa hi, par apne naam aur apni banayi artwork ke saath. B
 ## Settings
 
 Shortcut, custom instructions, model speed, mouse speed, keep focus, bhasha, memory reset, API key, permissions.
-Model: default Haiku 5.5 hai, test mein sabse tez aur sabse sasta. Bade, mushkil kaam (Photoshop, kai apps) mein galti kare to "Smartest" (Opus 5.5 fast mode) chuno. Hindi, Kannada aur Mixed ke liye Apple ka model Settings se download karna padta hai.
+Model: default "Fastest" hai. Click, open aur sawaal Cerebras ke Inkling ko jaate hain (pehla kaam 0.5 se 0.8 second mein), game aur page Qwen ko (2 se 4 second).
+Cerebras busy ho, uski limit khatam ho ya net par na mile, to wahi baat turant Claude Haiku 5.5 ko jaati hai. Sirf Claude chahiye to Settings mein "Haiku 5.5" chuno. Bade, mushkil kaam (Photoshop, kai apps) mein galti kare to "Smartest" (Opus 5.5 fast mode) chuno. Hindi, Kannada aur Mixed ke liye Apple ka model Settings se download karna padta hai.
 
 ## Kharcha
 
-Har woh baat jo turant wali list mein nahi hai, Claude ko jaati hai aur uska paisa lagta hai
-(Haiku par $0.10 per 10 lakh input aur $0.50 per 10 lakh output tokens; "Smartest" par $8 aur $40). Screen ki photo bhi saath jaati hai.
+Har woh baat jo turant wali list mein nahi hai, Cerebras ya Claude ko jaati hai aur uska paisa lagta hai.
+Cerebras par Jarvis kul $4 se zyada kharch nahi karta (hisaab `~/.config/jarvis/cerebras-spent` mein). Uske baad sab Claude karta hai
+(Haiku par $0.10 per 10 lakh input aur $0.50 per 10 lakh output tokens; "Smartest" par $8 aur $40). Screen ki photo bhi saath jaati hai, jise bhi sawaal jaaye.
 Mic khula ho to aas-paas ki baatein bhi request ban sakti hain, isliye kaam na ho to `⌃Space` se band rakho.
 Claude kisi request ko mana kare to Anthropic ka doosra model khud use hota hai (`fallbacks: "default"`).
 

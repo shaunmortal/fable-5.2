@@ -69,10 +69,21 @@ public actor Credentials {
 
     private static var envFile: URL { Bundle.main.bundleURL.deletingLastPathComponent().appending(path: ".env") }
 
+    static func value(of name: String, inEnvFile text: String) -> String? {
+        let line = /^[ \t]*(?:export[ \t]+)?([A-Z_]+)[ \t]*=[ \t]*["']?([^\s"'#]+)/.anchorsMatchLineEndings()
+        return text.matches(of: line).first { $0.1 == name }.map { String($0.2) }
+    }
+
+    /// The key for Cerebras, from CEREBRAS_API_KEY or the .env file. Nil when there is none, and then Claude answers everything.
+    public static func cerebrasKey() -> String? {
+        let name = "CEREBRAS_API_KEY"
+        let key = ProcessInfo.processInfo.environment[name] ?? (try? String(contentsOf: envFile, encoding: .utf8)).flatMap { value(of: name, inEnvFile: $0) }
+        return key.flatMap { $0.wholeMatch(of: /csk-[A-Za-z0-9_\-]{20,}/) == nil ? nil : $0 }
+    }
+
     /// Nil when the file names no key. A wrong one is an error: falling back would quietly bill another account than the one meant.
     static func key(inEnvFile text: String) throws -> String? {
-        let line = /^[ \t]*(?:export[ \t]+)?ANTHROPIC_API_KEY[ \t]*=[ \t]*["']?([^\s"'#]+)/.anchorsMatchLineEndings()
-        guard let key = text.firstMatch(of: line).map({ String($0.1) }) else { return nil }
+        guard let key = value(of: "ANTHROPIC_API_KEY", inEnvFile: text) else { return nil }
         guard isKey(key) else { throw HandsError("The ANTHROPIC_API_KEY in the .env file is not a Claude API key. Keys start with sk-ant-.") }
         return key
     }

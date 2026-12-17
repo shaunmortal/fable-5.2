@@ -17,9 +17,9 @@ enum Preferences {
     }
 
     static var shortcut: Shortcut { choice(Key.shortcut, .controlSpace) }
-    /// Haiku answered first in the live test: Play was pressed 1.85-1.94 s after the voice stopped, in two requests instead of four,
-    /// against 1.95-2.31 s for Opus in fast mode, at about a hundredth of the price.
-    static var brain: Brain { choice(Key.modelSpeed, Brain.light) }
+    /// Cerebras started the right action after 0.5-0.8 s in scripts/live/express.sh, where Haiku had needed 1.2-1.6 s in bench.py.
+    /// Without a Cerebras key this is the same as Haiku.
+    static var brain: Brain { choice(Key.modelSpeed, Brain.instant) }
     static var keepFocus: KeepFocus { choice(Key.keepFocus, .automatic) }
     /// Whether others see Jarvis: on by default, every window of Jarvis stays out of screen sharing, recordings and screenshots.
     static var hidesFromSharing: Bool { UserDefaults.standard.object(forKey: Key.hideFromSharing) as? Bool ?? true }

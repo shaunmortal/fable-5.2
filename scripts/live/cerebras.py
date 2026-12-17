@@ -20,7 +20,7 @@ URL = urlsplit(os.environ.get('CEREBRAS_URL', 'https://api.cerebras.ai'))
 IN_THOUSANDTHS = os.environ.get('CEREBRAS_POINTS', 'pixels') == 'thousandths'
 UNIT = 'thousandths of the screenshot, from 0 to 1000' if IN_THOUSANDTHS else 'screenshot pixels'
 MAX_OUTPUT = int(os.environ.get('CEREBRAS_MAX', 8_000))  # reserved from the rate limit before the answer starts; a page of HTML needs about 4000
-LIMIT = 4.00
+LIMIT = 4.00  # the app has the same limit and counts in the same file, see cerebrasBudget in Controller.swift
 SPENT = os.path.expanduser('~/.config/jarvis/cerebras-spent')
 PRICES = {'qwen-3.8-27b': (0.99, 1.49), 'inkling-2-small': (0.19, 1.50)}  # dollars per million tokens, in and out
 MOST_INPUT = 131_072  # tokens the model can take in

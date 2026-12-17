@@ -15,6 +15,12 @@ struct CredentialsTests {
         #expect(try Credentials.key(inEnvFile: text) == nil)
     }
 
+    @Test func eachServiceFindsItsOwnKey() {
+        let text = "ANTHROPIC_API_KEY=\(Self.key)\nCEREBRAS_API_KEY=csk-1\n"
+        #expect(Credentials.value(of: "CEREBRAS_API_KEY", inEnvFile: text) == "csk-1")
+        #expect(Credentials.value(of: "API_KEY", inEnvFile: text) == nil)
+    }
+
     @Test func aWrongKeyIsReportedWithoutShowingIt() {
         let error = #expect(throws: HandsError.self) { try Credentials.key(inEnvFile: "ANTHROPIC_API_KEY=csk-wrong-one") }
         #expect(error?.description.contains(".env") == true)

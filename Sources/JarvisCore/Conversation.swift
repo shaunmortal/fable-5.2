@@ -10,6 +10,8 @@ public enum Brain: String, Sendable, CaseIterable {
     case deepAndFast = "fastest"
     /// Claude Haiku 5.5 at low effort.
     case light
+    /// Inkling 2 Small on Cerebras, with Claude Haiku 5.5 whenever that cannot answer.
+    case instant = "cerebras"
 }
 
 /// Everything about a request that stays the same for a whole conversation.
@@ -42,7 +44,7 @@ public struct RequestConfig: Sendable, Equatable {
         case .quick: self.init(system: system, tools: tools, model: "claude-sonnet-5-5", thinking: "between_tools")
         case .deep: self.init(system: system, tools: tools)
         case .deepAndFast: self.init(system: system, tools: tools, fast: true)
-        case .light: self.init(system: system, tools: tools, model: "claude-haiku-5-5", fallsBack: false)
+        case .light, .instant: self.init(system: system, tools: tools, model: "claude-haiku-5-5", fallsBack: false)
         }
     }
 
@@ -106,6 +108,9 @@ public struct Conversation: Sendable {
         let betas = (threadsWork ? [Self.threadBeta] : []) + (config.fallsBack ? [Self.fallbackBeta] : [])
         return (body, betas)
     }
+
+    /// The whole conversation with this message at its end, for a service that keeps none of it.
+    func everything(with message: Data) throws -> [JSON] { try (messages + [message]).map(JSON.parse) }
 
     /// Records a finished exchange. Pass no `id` when the reply was cut short: such a reply cannot be continued.
     public mutating func commit(user: Data, assistant: JSON?, id: String?, images: Int = 0) {

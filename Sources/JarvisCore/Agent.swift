@@ -83,6 +83,8 @@ public actor Agent {
     private static let interruptedText = "Not executed: the user interrupted."
 
     private let client: ClaudeClient
+    /// Asked before Claude, when there is one.
+    private let express: CerebrasClient?
     private let hands: any Hands
     private let emit: @Sendable (Event) -> Void
     private var config: RequestConfig
@@ -102,9 +104,10 @@ public actor Agent {
     private var habit: Habit?
     private var running: Task<Void, Never>?
 
-    public init(client: ClaudeClient, config: RequestConfig, hands: any Hands, speaker: String = "The user",
+    public init(client: ClaudeClient, express: CerebrasClient? = nil, config: RequestConfig, hands: any Hands, speaker: String = "The user",
                 emit: @escaping @Sendable (Event) -> Void) {
         self.client = client
+        self.express = express
         self.config = config
         self.hands = hands
         self.speaker = speaker
@@ -113,7 +116,9 @@ public actor Agent {
 
     /// Loads the prompt into the service's cache and opens the connection, so the first request is not the slow one.
     public func warmUp() async throws {
+        async let opened: Void? = express?.warmUp()
         try await client.send(config.warmUpBody())
+        await opened
     }
 
     /// - Parameter alreadyDone: the part of the request the Mac carried out by itself as a head start.
@@ -337,6 +342,8 @@ public actor Agent {
     // MARK: - Sending
 
     private func open(_ message: Data) async throws -> AsyncThrowingStream<StreamEvent, any Error> {
+        // Its replies have no id, so they end Claude's thread and Claude gets the whole conversation when its turn comes.
+        if let express, let events = await express.stream(try conversation.everything(with: message), config) { return events }
         var attempt = 0
         while true {
             let request = conversation.request(config, sending: message)
@@ -363,6 +370,7 @@ public actor Agent {
         let longestWait = 20.0
         let standard = client.retryDelay * (1 << (attempt - 1))
         switch error {
+        case is ChatReply.Broken: return .zero  // another service is asked now
         case let error as APIError where error.isRetryable: return error.retryAfter.map { .seconds(min(max($0, 0), longestWait)) } ?? standard
         case let error as URLError where error.code != .cancelled && error.code != .notConnectedToInternet: return standard
         default: return nil
