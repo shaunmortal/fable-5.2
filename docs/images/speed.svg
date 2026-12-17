@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <rect width="900" height="390" fill="#ffffff"/>
+  <text x="30" y="36" font-size="18" font-weight="600" fill="#111827">Time to the first action (seconds, lower is better)</text>
+  <text x="30" y="58" font-size="13" fill="#4b5563">Measured on a test screen with Jarvis's own client. Shorter bar is faster.</text>
+  <!-- scale: 7.1 s = 600 px -->
+  <g font-size="14" fill="#111827">
+    <text x="30" y="118" font-weight="600">Open an app or site</text>
+    <rect x="30" y="128" width="118" height="20" rx="4" fill="#d97757"/>
+    <text x="155" y="143" fill="#111827">1.4 s  Claude Haiku</text>
+    <rect x="30" y="154" width="51" height="20" rx="4" fill="#10b981"/>
+    <text x="94" y="169" fill="#111827">0.6 s  Cerebras</text>
+
+    <text x="30" y="216" font-weight="600">Click a button or shape</text>
+    <rect x="30" y="226" width="101" height="20" rx="4" fill="#d97757"/>
+    <text x="141" y="241" fill="#111827">1.2 s  Claude Haiku</text>
+    <rect x="30" y="252" width="51" height="20" rx="4" fill="#10b981"/>
+    <text x="94" y="267" fill="#111827">0.6 s  Cerebras</text>
+
+    <text x="30" y="314" font-weight="600">Make a game</text>
+    <rect x="30" y="324" width="600" height="20" rx="4" fill="#d97757"/>
+    <text x="640" y="339" fill="#111827">7.1 s  Claude Haiku</text>
+    <rect x="30" y="346" width="220" height="20" rx="4" fill="#10b981"/>
+    <text x="262" y="361" fill="#111827">2.6 s  Cerebras</text>
+  </g>
+</svg>

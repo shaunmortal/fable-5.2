@@ -17,6 +17,10 @@ Like the "Skydive" video, but with its own name. The icon is an orange star like
 
 The photos are of the real app, and the conversation in them is an example. The game was made on Cerebras by Qwen.
 
+## How it works
+
+![Flow: you speak, the Mac turns it into text, a model answers, Cerebras first and Claude when Cerebras cannot, then Jarvis acts on your Mac](docs/images/flow.svg)
+
 ## Getting started
 
 0. Once: `scripts/signing-setup.sh`, then `scripts/build.sh`. This signs Jarvis with a local certificate, so macOS does not ask
@@ -66,6 +70,8 @@ If `ant` is missing: `brew install anthropics/tap/ant`.
 * While Jarvis is listening, the Mac does not sleep by itself. When the screen locks, Jarvis stops.
 
 ## Settings
+
+![Bars: time to the first action, Claude Haiku against Cerebras, for opening an app, clicking and making a game](docs/images/speed.svg)
 
 Shortcut, custom instructions, model speed, mouse speed, keep focus, language, memory reset, API key, permissions.
 Model: the default is "Fastest". Clicks, opening apps and questions go to Cerebras's Inkling (the first action in 0.5 to 0.8 seconds), and games and pages go to Qwen (2 to 4 seconds).

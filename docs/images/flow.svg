@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+  </defs>
+  <rect width="900" height="330" fill="#ffffff"/>
+  <g font-size="15" text-anchor="middle">
+    <rect x="20" y="130" width="130" height="70" rx="12" fill="#f3f4f6" stroke="#9ca3af"/>
+    <text x="85" y="160" font-weight="600" fill="#111827">You speak</text>
+    <text x="85" y="182" font-size="12" fill="#4b5563">or type</text>
+
+    <rect x="185" y="130" width="150" height="70" rx="12" fill="#f3f4f6" stroke="#9ca3af"/>
+    <text x="260" y="160" font-weight="600" fill="#111827">Mac listens</text>
+    <text x="260" y="182" font-size="12" fill="#4b5563">speech to text, on this Mac</text>
+
+    <rect x="370" y="130" width="160" height="70" rx="12" fill="#fff7ed" stroke="#d97757"/>
+    <text x="450" y="160" font-weight="600" fill="#111827">Asks a model</text>
+    <text x="450" y="182" font-size="12" fill="#4b5563">with the screen photo</text>
+
+    <rect x="580" y="40" width="200" height="90" rx="12" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="680" y="70" font-weight="600" fill="#065f46">Cerebras first</text>
+    <text x="680" y="92" font-size="12" fill="#065f46">Inkling: clicks, apps, answers</text>
+    <text x="680" y="110" font-size="12" fill="#065f46">Qwen: games and pages</text>
+
+    <rect x="580" y="200" width="200" height="70" rx="12" fill="#fff7ed" stroke="#d97757"/>
+    <text x="680" y="230" font-weight="600" fill="#111827">Claude Haiku</text>
+    <text x="680" y="252" font-size="12" fill="#4b5563">if Cerebras is busy or out</text>
+
+    <rect x="810" y="130" width="70" height="70" rx="12" fill="#f3f4f6" stroke="#9ca3af"/>
+    <text x="845" y="160" font-weight="600" fill="#111827" font-size="13">Acts</text>
+    <text x="845" y="182" font-size="11" fill="#4b5563">on your Mac</text>
+  </g>
+  <g stroke="#6b7280" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M152 165 L183 165"/>
+    <path d="M337 165 L368 165"/>
+    <path d="M532 150 C 555 120, 560 85, 578 85"/>
+    <path d="M532 180 C 555 210, 560 230, 578 235"/>
+    <path d="M782 85 C 800 85, 806 110, 822 128"/>
+    <path d="M782 235 C 800 235, 806 210, 822 202"/>
+  </g>
+  <text x="450" y="312" font-size="13" text-anchor="middle" fill="#4b5563">Anything that sends, posts, deletes or pays stops and asks you first, with a click.</text>
+</svg>
