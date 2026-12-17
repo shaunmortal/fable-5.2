@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key><string>local.jarvis</string>
+	<key>CFBundleName</key><string>Jarvis</string>
+	<key>CFBundleExecutable</key><string>Jarvis</string>
+	<key>CFBundleIconFile</key><string>Jarvis</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>1.0</string>
+	<key>CFBundleVersion</key><string>1</string>
+	<key>LSMinimumSystemVersion</key><string>26.0</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+	<key>NSMicrophoneUsageDescription</key><string>Jarvis listens to what you want done. Speech is turned into text on this Mac.</string>
+	<key>NSSpeechRecognitionUsageDescription</key><string>Jarvis turns what you say into text on this Mac.</string>
+	<key>NSAppleEventsUsageDescription</key><string>Jarvis controls apps like your browser, Notes or Music when you ask for something in them.</string>
+</dict>
+</plist>

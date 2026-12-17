@@ -1,0 +1,4 @@
+.build/
+Jarvis.app/
+.DS_Store
+.env
