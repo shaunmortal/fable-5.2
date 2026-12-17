@@ -84,7 +84,8 @@ extension MacHands {
     private func scroll(_ scroll: Scroll) async throws {
         let view = try await currentView()
         let front = Windows.onScreen().first?.frame ?? view.map.display
-        let place = try scroll.at.map(view.map.toScreen) ?? cursor ?? front.middle
+        // Without a place from Claude, where it last clicked may be a search box in a toolbar, where the wheel moves nothing.
+        let place = try scroll.at.map(view.map.toScreen) ?? Windows.scrollSpot(near: cursor ?? front.middle)
         await show(place)
         await stage.makeWay(at: place)
         try await input.scroll(scroll, at: place)

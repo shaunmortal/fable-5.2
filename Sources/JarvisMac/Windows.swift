@@ -58,6 +58,25 @@ public enum Windows {
 
     static func at(_ place: CGPoint) -> WindowInfo? { everything().first { $0.frame.contains(place) } }
 
+    /// Where the wheel moves something in the window in front: this place when it is over a page or a list there, else the window's middle.
+    /// Over a tab strip, a toolbar or an address bar the wheel moves nothing, and that is where the pointer is after a click on Jarvis's orb.
+    public static func scrollSpot(near place: CGPoint) -> CGPoint {
+        guard let front = onScreen().first else { return place }
+        return front.frame.contains(place) && scrolls(at: place, in: front.pid) ? place : front.frame.middle
+    }
+
+    private static func scrolls(at place: CGPoint, in pid: pid_t) -> Bool {
+        let scrolling: Set = ["AXScrollArea", "AXWebArea"]
+        let deepest = 40  // Chrome's page is 10 levels below its window
+        var element = Element.application(pid).hit(place)
+        for _ in 0..<deepest {
+            guard let current = element else { return false }
+            if scrolling.contains(current.role) { return true }
+            element = current.parent
+        }
+        return false
+    }
+
     /// True where Jarvis's own home window would receive a click. The panels that float above everything step aside instead.
     static func isOwn(_ place: CGPoint) -> Bool {
         everything(withOwn: true).first { $0.frame.contains(place) && ($0.pid != ownPid || $0.layer == 0) }?.pid == ownPid

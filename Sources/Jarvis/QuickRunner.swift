@@ -40,9 +40,7 @@ struct QuickRunner {
     /// Scrolls what the user points at, or else the front window.
     private func scroll(_ direction: Scroll.Direction, _ times: Int) async throws -> String {
         try Element.requirePermission()
-        let pointer = Input.pointer
-        let window = Windows.onScreen().first?.frame
-        let place = window.map { $0.contains(pointer) ? pointer : $0.middle } ?? pointer
+        let place = Windows.scrollSpot(near: Input.pointer)
         try await Input().scroll(Scroll(direction: direction, amount: Self.notchesPerScroll * times), at: place)
         return "scrolled \(direction.rawValue)"
     }
