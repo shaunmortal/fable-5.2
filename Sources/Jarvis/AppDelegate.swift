@@ -92,12 +92,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         let icon = NSImage(size: NSSize(width: 18, height: 18), flipped: true) { frame in
             guard let context = NSGraphicsContext.current?.cgContext else { return false }
-            context.addPath(Shapes.flower(in: frame.insetBy(dx: 1, dy: 1)))
-            context.addPath(Shapes.cursor(in: frame.insetBy(dx: 5.5, dy: 5.5)))
-            context.fillPath(using: .evenOdd)
+            context.addPath(Shapes.burst(in: frame.insetBy(dx: 1, dy: 1)))
+            context.setFillColor(CGColor.jarvis)
+            context.fillPath()
             return true
         }
-        icon.isTemplate = true
         icon.accessibilityDescription = "Jarvis"
         item.button?.image = icon
         let menu = NSMenu()

@@ -1,7 +1,7 @@
 # Jarvis
 
 Bolo, aur Mac khud kaam kar de. Jarvis hamesha sunta hai, screen dekhta hai, aur mouse-keyboard se tumhare liye kaam karta hai.
-Video wale "Skydive" jaisa hi, par apne naam aur apni banayi artwork ke saath. Banaya: Ayush Kumar. Dimaag: Cerebras par Inkling aur Qwen (sabse tez), aur saath mein Claude (`claude-haiku-5-5`).
+Video wale "Skydive" jaisa hi, par apne naam ke saath. Icon Claude ke orange star jaisa hai, khud banaya hua. Banaya: Ayush Kumar. Dimaag: Cerebras par Inkling aur Qwen (sabse tez), aur saath mein Claude (`claude-haiku-5-5`).
 
 ![Screen ke upar Jarvis ka orb aur neeche kaale bubble mein jawab](docs/images/overlay.jpg)
 

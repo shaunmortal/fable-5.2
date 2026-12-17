@@ -67,7 +67,7 @@ private struct ChatSidebar: View {
             HStack {
                 Button { navigation.page = .settings } label: { Label("Settings", systemImage: "gearshape") }
                 Spacer()
-                Button { controller.toggle() } label: { FlowerIcon().frame(width: 18, height: 18) }
+                Button { controller.toggle() } label: { BurstIcon().frame(width: 18, height: 18) }
                     .help(controller.isOpen ? "Stop Jarvis" : "Open Jarvis")
                     .accessibilityLabel(controller.isOpen ? "Stop Jarvis" : "Open Jarvis")
             }
@@ -78,15 +78,17 @@ private struct ChatSidebar: View {
     }
 }
 
-/// Jarvis's mark: the orb's flower with the cursor in it.
-struct FlowerIcon: View {
+/// Jarvis's mark: the orb's burst.
+struct BurstIcon: View {
     var body: some View {
         SwiftUI.Canvas { context, size in
-            let frame = CGRect(origin: .zero, size: size)
-            context.stroke(Path(Shapes.flower(in: frame.insetBy(dx: 0.8, dy: 0.8))), with: .foreground, lineWidth: max(1, size.width / 15))
-            context.fill(Path(Shapes.cursor(in: frame.insetBy(dx: size.width * 0.33, dy: size.height * 0.33))), with: .foreground)
+            context.fill(Path(Shapes.burst(in: CGRect(origin: .zero, size: size))), with: .color(Color(cgColor: .jarvis)))
         }
     }
+}
+
+extension CGColor {
+    static let jarvis = CGColor(red: 217 / 255, green: 119 / 255, blue: 87 / 255, alpha: 1)
 }
 
 private struct ChatView: View {
@@ -102,7 +104,7 @@ private struct ChatView: View {
         VStack(spacing: 0) {
             if lines.isEmpty {
                 Spacer()
-                FlowerIcon().frame(width: 34, height: 34).foregroundStyle(.secondary)
+                BurstIcon().frame(width: 34, height: 34)
                 Text("What should we do?").font(.title2).padding(.top, 12)
                 SetupList(controller: controller, showsOnlyMissing: true).frame(maxWidth: 460).padding(.top, 20)
                 Spacer()

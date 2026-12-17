@@ -1,6 +1,6 @@
 import AppKit
 
-// Draws the app icon: the orb on a light tile. scripts/icon.sh compiles this together with JarvisCore, which has the shapes.
+// Draws the app icon: the burst on a light tile. scripts/icon.sh compiles this together with JarvisCore, which has the shapes.
 let side = 1024.0
 let tile = CGRect(x: 100, y: 100, width: 824, height: 824)  // the margins Apple's icon grid asks for
 let space = CGColorSpace(name: CGColorSpace.displayP3)!
@@ -19,28 +19,16 @@ func fill(_ path: CGPath, from top: CGColor, to bottom: CGColor) {
     context.restoreGState()
 }
 
-fill(CGPath(roundedRect: tile, cornerWidth: 185, cornerHeight: 185, transform: nil), from: color(255, 255, 255), to: color(226, 238, 250))
+fill(CGPath(roundedRect: tile, cornerWidth: 185, cornerHeight: 185, transform: nil), from: color(255, 255, 255), to: color(250, 240, 232))
 
-let orb = Shapes.flower(in: tile.insetBy(dx: 120, dy: 120))
+let orb = Shapes.burst(in: tile.insetBy(dx: 125, dy: 125))
 context.saveGState()
-context.setShadow(offset: CGSize(width: 0, height: -18), blur: 50, color: color(30, 80, 160, 0.35))
+context.setShadow(offset: CGSize(width: 0, height: -18), blur: 50, color: color(150, 70, 30, 0.28))
 context.addPath(orb)
-context.setFillColor(color(70, 150, 255))
+context.setFillColor(color(217, 119, 87))
 context.fillPath()
 context.restoreGState()
-fill(orb, from: color(112, 216, 255), to: color(40, 110, 255))
-
-context.saveGState()
-context.addPath(orb)
-context.clip()
-context.setShadow(offset: .zero, blur: 46, color: color(255, 255, 255, 0.95))
-context.addPath(orb)
-context.setStrokeColor(color(255, 255, 255, 0.9))
-context.setLineWidth(16)
-context.strokePath()
-context.restoreGState()
-
-fill(Shapes.cursor(in: CGRect(x: 400, y: 396, width: 240, height: 240)), from: color(16, 42, 84), to: color(6, 18, 44))
+fill(orb, from: color(230, 136, 100), to: color(206, 104, 70))
 
 let image = NSBitmapImageRep(cgImage: context.makeImage()!)
 try image.representation(using: .png, properties: [:])!.write(to: URL(filePath: CommandLine.arguments[1]))

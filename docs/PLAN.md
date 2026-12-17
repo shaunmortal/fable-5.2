@@ -10,7 +10,7 @@ Speed is the first requirement: nothing on the path from voice to action may wai
 | Area | Must do |
 | --- | --- |
 | Opening | `^Space` or the sidebar icon opens it; warns when the shortcut is taken |
-| Orb | Six-petal blue flower under the menu bar. Grey when idle, vivid while hearing or working. Its inner cursor flies out when work starts and leaves a ghost behind |
+| Orb | Orange twelve-ray burst under the menu bar, turning slowly. Pale when idle, vivid while hearing or working |
 | Pill | `Listening`, also while working (the user may go on talking; the orb shows the work), or a task name written by the model, which shimmers. Round stop button |
 | Bubbles | Black, white text, written live by a round pen dot, any size, close button, big emoji without a bubble. Each stays as long as it takes to write and read (about 3 s for a short line, at most 20 s). An answer written without any action is shown; after an action, only what Claude puts there with `say`, which is an answer, what the user asked to see (a countdown, a game), what only they can do, or what is in the way |
 | Cursor | None on screen: the user found a cursor on its way slow to watch. Actions happen at once; the user's own cursor stays theirs |

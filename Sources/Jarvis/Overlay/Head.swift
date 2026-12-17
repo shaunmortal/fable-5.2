@@ -20,7 +20,7 @@ import SwiftUI
 struct Head: View {
     static let size = CGSize(width: 360, height: 250)
     private static let widestPill = 250.0
-    private static let overlap = 4.0  // the orb's lowest petal covers the edge of the pill
+    private static let overlap = 4.0  // the orb's lowest ray covers the edge of the pill
 
     let model: HeadModel
     let orb: Orb

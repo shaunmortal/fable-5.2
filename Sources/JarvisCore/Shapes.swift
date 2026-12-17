@@ -5,33 +5,17 @@ import Foundation
 public enum Shapes {
     // MARK: - Orb
 
-    public static func flower(in rect: CGRect, petals: Int = 6) -> CGPath {
-        let steps = 240
-        let depth = 0.2  // how far the valleys between petals reach in
-        let valleySoftness = 0.03
-        let path = CGMutablePath()
-        path.addLines(between: (0..<steps).map { step in
-            let angle = Double(step) / Double(steps) * 2 * .pi
-            let wave = cos(angle * Double(petals) / 2)
-            let bulge = ((wave * wave + valleySoftness) / (1 + valleySoftness)).squareRoot()
-            let radius = rect.width / 2 * (1 - depth + depth * bulge)
-            return CGPoint(x: rect.midX + cos(angle) * radius, y: rect.midY + sin(angle) * radius)
-        })
-        path.closeSubpath()
-        return path
-    }
-
-    // MARK: - Cursor
-
-    /// A rounded arrowhead whose tip is the top left corner of `rect`.
-    public static func cursor(in rect: CGRect) -> CGPath {
-        let rounding = 0.26
-        let corners = [(0.14, 0.14), (0.86, 0.4), (0.56, 0.56), (0.4, 0.86)]
-        let outline = CGMutablePath()
-        outline.addLines(between: corners.map { CGPoint(x: rect.minX + $0.0 * rect.width, y: rect.minY + $0.1 * rect.height) })
-        outline.closeSubpath()
-        let edge = outline.copy(strokingWithWidth: rounding * rect.width, lineCap: .round, lineJoin: .round, miterLimit: 1)
-        return outline.union(edge)
+    /// Twelve round rays from one centre, not quite equally long, as if drawn by hand.
+    public static func burst(in rect: CGRect) -> CGPath {
+        let lengths = [1, 0.84, 0.95, 0.88, 1, 0.82, 0.93, 1, 0.85, 0.97, 0.87, 0.94]
+        let radius = min(rect.width, rect.height) / 2, thickness = radius * 0.17
+        let rays = CGMutablePath()
+        for (index, length) in lengths.enumerated() {
+            let angle = Double(index) / Double(lengths.count) * 2 * .pi, reach = radius * length - thickness / 2
+            rays.move(to: CGPoint(x: rect.midX, y: rect.midY))
+            rays.addLine(to: CGPoint(x: rect.midX + cos(angle) * reach, y: rect.midY + sin(angle) * reach))
+        }
+        return rays.copy(strokingWithWidth: thickness, lineCap: .round, lineJoin: .round, miterLimit: 1).normalized()
     }
 
     // MARK: - Pen

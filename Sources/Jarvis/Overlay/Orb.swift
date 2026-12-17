@@ -1,16 +1,14 @@
 import AppKit
 import JarvisCore
 
-/// The flower at the top of the screen. The window server moves it by itself, so it costs this app nothing while it runs.
+/// The orange burst at the top of the screen. The window server moves it by itself, so it costs this app nothing while it runs.
 final class Orb: NSView {
     static let size = 55.0
-    private static let glyphSize = 17.0
-    private static let faded: Float = 0.6
-    private static let margin = 14.0  // around the flower's pictures, for the shadow
+    private static let faded: Float = 0.85
+    private static let margin = 14.0  // around the burst's pictures, for the shadow
 
-    private let flower = CALayer()
+    private let burst = CALayer()
     private let gray = CAGradientLayer()
-    private let glyph = CAShapeLayer()
     private var movements: [(layer: CALayer, animation: CAAnimation)] = []
 
     /// Colourful while Jarvis hears something or works, pale while it waits.
@@ -25,20 +23,17 @@ final class Orb: NSView {
     /// Swells a little with the user's voice, from 0 to 1.
     func swell(_ loudness: Double) {
         let most = 0.12
-        CATransaction.animated(0.09) { flower.transform = CATransform3DMakeScale(1 + most * loudness, 1 + most * loudness, 1) }
+        CATransaction.animated(0.09) { burst.transform = CATransform3DMakeScale(1 + most * loudness, 1 + most * loudness, 1) }
     }
 
     init() {
         super.init(frame: CGRect(x: 0, y: 0, width: Self.size, height: Self.size))
         wantsLayer = true
         layer?.masksToBounds = false
-        flower.frame = bounds
-        flower.addSublayer(shadow())
-        flower.addSublayer(body())
-        glyph.path = Shapes.cursor(in: CGRect(x: (Self.size - Self.glyphSize) / 2, y: (Self.size - Self.glyphSize) / 2, width: Self.glyphSize, height: Self.glyphSize))
-        glyph.fillColor = NSColor(red: 0.02, green: 0.09, blue: 0.15, alpha: 0.92).cgColor
-        layer?.addSublayer(flower)
-        layer?.addSublayer(glyph)
+        burst.frame = bounds
+        burst.addSublayer(shadow())
+        burst.addSublayer(body())
+        layer?.addSublayer(burst)
         showMood()
         move()
     }
@@ -48,8 +43,8 @@ final class Orb: NSView {
     override var isFlipped: Bool { true }
 
     private func showMood() {
-        gray.opacity = isVivid ? 0 : 0.85
-        flower.opacity = isVivid ? 1 : Self.faded
+        gray.opacity = isVivid ? 0 : 0.15
+        burst.opacity = isVivid ? 1 : Self.faded
     }
 
     /// Runs all movements at the pace the mood needs. They carry on where they are, because each has a fixed beginning.
@@ -62,8 +57,8 @@ final class Orb: NSView {
 
     // MARK: - Layers
 
-    /// The flower, turning slowly. It is drawn once as a picture; the window server would draw a shape anew for every frame.
-    private func petals(_ draw: (CGContext, CGPath) -> Void) -> CALayer {
+    /// The burst, turning slowly. It is drawn once as a picture; the window server would draw a shape anew for every frame.
+    private func rays(_ draw: (CGContext, CGPath) -> Void) -> CALayer {
         let picture = CALayer(), scale = 2.0
         picture.frame = bounds.insetBy(dx: -Self.margin, dy: -Self.margin)
         let side = Int(picture.frame.width * scale)
@@ -71,7 +66,7 @@ final class Orb: NSView {
                                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) {
             context.scaleBy(x: scale, y: scale)
             context.translateBy(x: Self.margin, y: Self.margin)
-            draw(context, Shapes.flower(in: bounds))
+            draw(context, Shapes.burst(in: bounds))
             picture.contents = context.makeImage()
         }
         movements.append((picture, Self.turn(seconds: 120)))
@@ -79,30 +74,30 @@ final class Orb: NSView {
     }
 
     private func shadow() -> CALayer {
-        petals { context, flower in
+        rays { context, burst in
             context.setShadow(offset: CGSize(width: 0, height: -3), blur: 20, color: NSColor.black.withAlphaComponent(0.25).cgColor)
             context.setFillColor(.white)
-            context.addPath(flower)
+            context.addPath(burst)
             context.fillPath()
         }
     }
 
-    /// Colours that stay upright while the flower that cuts them out turns slowly.
+    /// Colours that stay upright while the burst that cuts them out turns slowly.
     private func body() -> CALayer {
         let body = CALayer()
         body.frame = bounds
-        body.mask = petals { context, flower in
-            context.addPath(flower)
+        body.mask = rays { context, burst in
+            context.addPath(burst)
             context.fillPath()
         }
-        let base = Self.gradient([(112, 216, 255), (72, 168, 255), (40, 124, 255)])
+        let base = Self.gradient([(228, 136, 100), (217, 119, 87), (200, 96, 62)])
         base.frame = bounds
         base.opacity = 0.95
         gray.frame = bounds
         gray.colors = [NSColor(white: 0.96, alpha: 1).cgColor, NSColor(white: 0.78, alpha: 1).cgColor]
-        for layer in [base, glow((38, 228, 246), at: CGPoint(x: 0.66, y: 0.34), reach: 0.16, seconds: 6.5),
-                      glow((28, 92, 255), at: CGPoint(x: 0.56, y: 0.78), reach: 0.18, seconds: 8),
-                      glow((136, 208, 255), at: CGPoint(x: 0.26, y: 0.3), reach: 0.14, seconds: 9.5), gray, rim()] {
+        for layer in [base, glow((242, 152, 98), at: CGPoint(x: 0.66, y: 0.34), reach: 0.16, seconds: 6.5),
+                      glow((206, 78, 40), at: CGPoint(x: 0.56, y: 0.78), reach: 0.18, seconds: 8),
+                      glow((236, 146, 106), at: CGPoint(x: 0.26, y: 0.3), reach: 0.14, seconds: 9.5), gray, rim()] {
             body.addSublayer(layer)
         }
         return body
@@ -130,11 +125,11 @@ final class Orb: NSView {
     private func rim() -> CALayer {
         let rim = CALayer()
         rim.frame = bounds
-        rim.addSublayer(petals { context, flower in
+        rim.addSublayer(rays { context, burst in
             context.setStrokeColor(NSColor.white.withAlphaComponent(0.3).cgColor)
-            for width in [1.5, 3, 5, 7.5, 10.5] {
+            for width in [0.8, 1.6] {  // wider ones would wash the thin rays out
                 context.setLineWidth(width)
-                context.addPath(flower)
+                context.addPath(burst)
                 context.strokePath()
             }
         })
@@ -171,7 +166,7 @@ final class Orb: NSView {
 
 extension CAAnimation {
     /// How often something that never stops moving is drawn. Each frame costs the window server the same, however small the thing that moves,
-    /// so a flower turning at 60 frames a second would keep half a processor core busy all day.
+    /// so a burst turning at 60 frames a second would keep half a processor core busy all day.
     enum Pace: Float { case calm = 10, lively = 30 }
 
     func setPace(_ pace: Pace) {

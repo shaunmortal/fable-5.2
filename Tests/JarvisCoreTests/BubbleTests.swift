@@ -87,25 +87,18 @@ import Testing
 @Suite struct ShapeTests {
     private let square = CGRect(x: 0, y: 0, width: 100, height: 100)
 
-    @Test func theFlowerHasSixPetalsAndFillsItsFrame() {
-        let path = Shapes.flower(in: square)
+    @Test func theBurstHasTwelveRaysAndFillsItsFrame() {
+        let path = Shapes.burst(in: square)
         #expect(square.insetBy(dx: -2, dy: -2).contains(path.boundingBoxOfPath))
         #expect(path.boundingBoxOfPath.width > 90)
         let centre = CGPoint(x: 50, y: 50)
         func reaches(_ angle: Double, _ radius: Double) -> Bool {
             path.contains(CGPoint(x: centre.x + cos(angle) * radius, y: centre.y + sin(angle) * radius))
         }
-        // Follow the outline just inside the petal tips: it is inside six times and outside six times.
-        let inside = (0..<360).map { reaches(Double($0) * .pi / 180, 46) }
-        let petals = zip(inside, inside.dropFirst() + inside.prefix(1)).count { !$0 && $1 }
-        #expect(petals == 6)
-    }
-
-    @Test func theCursorPointsToItsTopLeftCorner() {
-        let path = Shapes.cursor(in: square)
-        #expect(path.contains(CGPoint(x: 15, y: 15)))
-        #expect(!path.contains(CGPoint(x: 90, y: 90)))
-        #expect(square.insetBy(dx: -1, dy: -1).contains(path.boundingBoxOfPath))
+        // Around the centre, short of the shortest ray's end, there is a gap after every ray.
+        let inside = (0..<360).map { reaches(Double($0) * .pi / 180, 38) }
+        let rays = zip(inside, inside.dropFirst() + inside.prefix(1)).count { !$0 && $1 }
+        #expect(rays == 12)
     }
 
     @Test func thePenPullsANeckOutOfTheBubbleAndThenLetsGo() {
