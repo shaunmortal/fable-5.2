@@ -5,6 +5,8 @@
 Speak, and your Mac does the work. Jarvis always listens, looks at your screen, and works for you with the mouse and keyboard.
 Like the "Skydive" video, but with its own name. The icon is an orange star like Claude's, made by hand. Built by Ayush Kumar. Brain: Inkling and Qwen on Cerebras (the fastest), with Claude (`claude-haiku-5-5`) alongside.
 
+![A short tour: the orb with an answer, a game, a question, Settings and the chat](docs/images/tour.gif)
+
 ![Jarvis's orb above the screen, with an answer in a black bubble below](docs/images/overlay.jpg)
 
 | Say "make a game", and the game runs | It asks before sending or deleting anything |
@@ -43,6 +45,8 @@ The photos are of the real app, and the conversation in them is an example. The 
 If `ant` is missing: `brew install anthropics/tap/ant`.
 
 ## What you can say
+
+![What Jarvis does: talk to it, make things, learns habits, asks first, Q&A in a call, private by default](docs/images/features.svg)
 
 | Immediate, no waiting for the internet | Through Claude |
 | --- | --- |

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <rect width="900" height="420" fill="#ffffff"/>
+  <g font-size="16">
+    <rect x="20" y="20" width="280" height="180" rx="14" fill="#fff7ed" stroke="#d97757"/>
+    <text x="40" y="60" font-size="20" font-weight="600" fill="#111827">Talk to it</text>
+    <text x="40" y="92" fill="#374151">"Open YouTube and search lofi"</text>
+    <text x="40" y="116" fill="#374151">"Go back", "scroll down", "maximize"</text>
+    <text x="40" y="140" fill="#374151">Works in Hindi and English</text>
+    <text x="40" y="180" font-size="13" fill="#6b7280">Stop anytime with Esc or "wait"</text>
+
+    <rect x="320" y="20" width="260" height="180" rx="14" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="340" y="60" font-size="20" font-weight="600" fill="#111827">Make things</text>
+    <text x="340" y="92" fill="#374151">Games, quizzes, calculators, timers</text>
+    <text x="340" y="116" fill="#374151">Runs in its own window,</text>
+    <text x="340" y="140" fill="#374151">offline, with the console shown</text>
+    <text x="340" y="180" font-size="13" fill="#6b7280">Errors are fixed automatically</text>
+
+    <rect x="600" y="20" width="280" height="180" rx="14" fill="#eff6ff" stroke="#3b82f6"/>
+    <text x="620" y="60" font-size="20" font-weight="600" fill="#111827">Learns habits</text>
+    <text x="620" y="92" fill="#374151">Repeats an app or site opening</text>
+    <text x="620" y="116" fill="#374151">in about 0.7 s, not 2.5 s</text>
+    <text x="620" y="140" fill="#374151">Only for opening apps and sites</text>
+    <text x="620" y="180" font-size="13" fill="#6b7280">Forget it in Settings → Memory</text>
+
+    <rect x="20" y="220" width="280" height="180" rx="14" fill="#f9fafb" stroke="#9ca3af"/>
+    <text x="40" y="260" font-size="20" font-weight="600" fill="#111827">Asks first</text>
+    <text x="40" y="292" fill="#374151">Sending, posting, deleting</text>
+    <text x="40" y="316" fill="#374151">Payments and Terminal commands</text>
+    <text x="40" y="340" fill="#374151">Needs a click, not a spoken "yes"</text>
+    <text x="40" y="380" font-size="13" fill="#6b7280">A question on screen is never obeyed</text>
+
+    <rect x="320" y="220" width="260" height="180" rx="14" fill="#fdf2f8" stroke="#db2777"/>
+    <text x="340" y="260" font-size="20" font-weight="600" fill="#111827">Q&amp;A in a call</text>
+    <text x="340" y="292" fill="#374151">Hears the speakers, not you</text>
+    <text x="340" y="316" fill="#374151">Answers the others' questions</text>
+    <text x="340" y="340" fill="#374151">No screen, no actions in this mode</text>
+    <text x="340" y="380" font-size="13" fill="#6b7280">Press it again to stop</text>
+
+    <rect x="600" y="220" width="280" height="180" rx="14" fill="#f5f3ff" stroke="#7c3aed"/>
+    <text x="620" y="260" font-size="20" font-weight="600" fill="#111827">Private by default</text>
+    <text x="620" y="292" fill="#374151">Hidden from screen sharing</text>
+    <text x="620" y="316" fill="#374151">Keys stay in the Keychain</text>
+    <text x="620" y="340" fill="#374151">Photos and audio are not saved</text>
+    <text x="620" y="380" font-size="13" fill="#6b7280">Switch it off in Settings</text>
+  </g>
+</svg>
