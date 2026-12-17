@@ -58,11 +58,16 @@ public enum Windows {
 
     static func at(_ place: CGPoint) -> WindowInfo? { everything().first { $0.frame.contains(place) } }
 
-    /// Where the wheel moves something in the window in front: this place when it is over a page or a list there, else the window's middle.
+    /// Where the wheel moves something in the app in front: this place when it is over a page or a list there, else the middle of its page.
     /// Over a tab strip, a toolbar or an address bar the wheel moves nothing, and that is where the pointer is after a click on Jarvis's orb.
+    /// Chrome in full screen shows its tab strip and its toolbar as windows of their own, in front of the page.
     public static func scrollSpot(near place: CGPoint) -> CGPoint {
-        guard let front = onScreen().first else { return place }
-        return front.frame.contains(place) && scrolls(at: place, in: front.pid) ? place : front.frame.middle
+        let windows = onScreen()
+        guard let pid = windows.first?.pid else { return place }
+        let front = windows.prefix { $0.pid == pid }
+        if front.contains(where: { $0.frame.contains(place) }) && scrolls(at: place, in: pid) { return place }
+        let page = front.first { scrolls(at: $0.frame.middle, in: pid) } ?? front.max { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }
+        return page?.frame.middle ?? place
     }
 
     private static func scrolls(at place: CGPoint, in pid: pid_t) -> Bool {

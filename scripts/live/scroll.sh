@@ -1,6 +1,6 @@
 #!/bin/sh
 # Says "scroll down" to a long test page in a new Chrome window, with the pointer on the page, the tab strip, the address bar and outside.
-# Each must move the page 480 px. Moves the pointer for about two seconds.
+# Then the same in full screen. Each must move the page 480 px. Moves the pointer and the screen for about 12 seconds.
 cd "$(dirname "$0")/../.." || exit 1
 out=.build/out/Products/Debug
 swift build --target JarvisMac >/dev/null || exit 1
