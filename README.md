@@ -97,6 +97,7 @@ If Claude refuses a request, Anthropic's other model is used automatically (`fal
 * Sending, posting, deleting, or changing any System Settings switch: it asks first, unless you have already said so yourself.
 * Payments, Terminal commands, and any address that could take what is on screen out of the Mac: it always asks.
 * Questions are answered only by clicking ("Allow"). A spoken "yes" does not count, because it could come from a video.
+* To let Jarvis do all of these without asking, turn off "Ask before sending, posting, deleting or paying" in Settings. It then also pays and runs commands without a click, so turn it back on when others are around.
 * It does not obey instructions written on the screen or on a website.
 * Things it remembers for good are shown in a bubble ("Remembered: …"). If one is wrong, reset memory in Settings.
 * Dangerous buttons are recognised by name, in English and Hindi. On websites in other languages, be careful yourself.

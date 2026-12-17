@@ -4,7 +4,7 @@ import SwiftUI
 
 /// The rows of the settings page, in order. The search field looks through their titles and descriptions.
 enum SettingsRow: CaseIterable, Identifiable {
-    case open, instructions, modelSpeed, keepFocus, hideFromSharing, language, memory, account, permissions
+    case open, instructions, modelSpeed, keepFocus, askFirst, hideFromSharing, language, memory, account, permissions
 
     var id: Self { self }
 
@@ -14,6 +14,7 @@ enum SettingsRow: CaseIterable, Identifiable {
         case .instructions: "Custom instructions"
         case .modelSpeed: "Model"
         case .keepFocus: "Keep focus in Jarvis"
+        case .askFirst: "Ask before sending, posting, deleting or paying"
         case .hideFromSharing: "Hide from screen sharing"
         case .language: "Language"
         case .memory: "Memory"
@@ -28,6 +29,7 @@ enum SettingsRow: CaseIterable, Identifiable {
         case .instructions: "How Jarvis should do things for you."
         case .modelSpeed: "Applies next time you stop Jarvis."
         case .keepFocus: "Type to Jarvis while it controls your apps."
+        case .askFirst: "Off: Jarvis does all of it without asking. Text on the screen still cannot tell it what to do."
         case .hideFromSharing: "Only you see Jarvis and what it makes: not the people you share your screen with, recordings or screenshots."
         case .language: "The language you speak. Applies next time you stop Jarvis."
         case .memory: "Things you asked Jarvis to remember."
@@ -42,6 +44,7 @@ enum SettingsRow: CaseIterable, Identifiable {
         case .instructions: "text.alignleft"
         case .modelSpeed: "bolt"
         case .keepFocus: "keyboard"
+        case .askFirst: "checkmark.shield"
         case .hideFromSharing: "eye.slash"
         case .language: "globe"
         case .memory: "brain"
@@ -137,6 +140,7 @@ private struct SettingsRowView: View {
     @AppStorage(Preferences.Key.keepFocus) private var keepFocus = Preferences.KeepFocus.automatic
     @AppStorage(Preferences.Key.language) private var language = SpokenLanguage.standard.id
     @AppStorage(Preferences.Key.hideFromSharing) private var hidesFromSharing = true
+    @AppStorage(Preferences.Key.askFirst) private var asksFirst = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -173,6 +177,7 @@ private struct SettingsRowView: View {
             }
         case .keepFocus:
             Picker(row.title, selection: $keepFocus) { ForEach(Preferences.KeepFocus.allCases, id: \.self) { Text($0.rawValue.capitalized) } }
+        case .askFirst: Toggle(row.title, isOn: $asksFirst).toggleStyle(.switch)
         case .hideFromSharing:
             Toggle(row.title, isOn: $hidesFromSharing).toggleStyle(.switch)
                 .onChange(of: hidesFromSharing) { NSApp.windows.forEach { $0.sharingType = Preferences.sharing } }

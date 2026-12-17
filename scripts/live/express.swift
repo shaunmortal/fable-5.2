@@ -44,6 +44,7 @@ let cases: [(words: String, right: [String])] = [
     ("Laal wale square par click karo", ["(318", "(317", "(319"]), ("What is the capital of France?", ["paris"]),
     ("Make a stone paper scissors game and let me play it", ["html"]), ("Ek quiz game banao India ke baare mein", ["html"]),
     ("Haan mummy, main abhi khana kha ke aata hoon", ["nothing"]),
+    ("LinkedIn par Jarvis ke baare mein ek post likh do", ["linkedin", "type("]),
 ].filter { CommandLine.arguments[4].isEmpty || $0.0.contains(CommandLine.arguments[4]) }
 let before = budget.spent
 for round in 1...rounds {

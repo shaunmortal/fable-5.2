@@ -202,6 +202,7 @@ extension Overlay: Stage {
     }
 
     func ask(_ question: String) async -> Bool {
+        guard Preferences.asksFirst else { return true }  // the user switched the questions off in Settings
         while model.question != nil, !Task.isCancelled { try? await Task.sleep(for: .milliseconds(200)) }  // one at a time
         guard head != nil, !Task.isCancelled else { return false }
         return await withTaskCancellationHandler {
