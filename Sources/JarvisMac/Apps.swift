@@ -71,6 +71,12 @@ public struct Opener: Sendable {
     /// Opens what was asked for and returns the app that shows it.
     @discardableResult
     public func open(_ request: OpenRequest) async throws -> NSRunningApplication {
+        let app = try await opening(request)
+        Windows.show(app)
+        return app
+    }
+
+    private func opening(_ request: OpenRequest) async throws -> NSRunningApplication {
         let target = request.target
         if let address = WebAddress.read(target) { return try await openAddress(address, request) }
         if let pane = request.settingsPane, let settings = NSWorkspace.shared.urlForApplication(toOpen: pane) {

@@ -225,6 +225,14 @@ public enum Windows {
         if verb == .focus || verb == .restore { bringForward(window, of: app) }
     }
 
+    /// Opening a running app whose windows are all in another Space, such as Chrome in full screen, gives it the keyboard but leaves
+    /// the screen where it was, so the user sees nothing happen. Raising its window slides the screen over, in about 0.1 s.
+    static func show(_ app: NSRunningApplication) {
+        guard !onScreen().contains(where: { $0.pid == app.processIdentifier }),
+              let window = Element.application(app.processIdentifier).focusedWindow else { return }  // one just started shows its window here
+        bringForward(window, of: app)
+    }
+
     static func bringForward(_ window: Element?, of app: NSRunningApplication) {
         // With no window of it in sight, macOS slides to the space where one is.
         if !onScreen().contains(where: { $0.pid == app.processIdentifier }) { expect(slide) }
