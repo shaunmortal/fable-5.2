@@ -1,5 +1,7 @@
 # Jarvis
 
+**Fully built with Claude Fable 5.2**, Claude Code mein.
+
 Bolo, aur Mac khud kaam kar de. Jarvis hamesha sunta hai, screen dekhta hai, aur mouse-keyboard se tumhare liye kaam karta hai.
 Video wale "Skydive" jaisa hi, par apne naam ke saath. Icon Claude ke orange star jaisa hai, khud banaya hua. Banaya: Ayush Kumar. Dimaag: Cerebras par Inkling aur Qwen (sabse tez), aur saath mein Claude (`claude-haiku-5-5`).
 
