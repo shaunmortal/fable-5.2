@@ -7,6 +7,8 @@ Like the "Skydive" video, but with its own name. The icon is an orange star like
 
 ![A short tour: the orb with an answer, a game, a question, Settings and the chat](docs/images/tour.gif)
 
+**[Watch the 2-minute video (narrated)](docs/video/jarvis-intro.mp4)**
+
 ![Jarvis's orb above the screen, with an answer in a black bubble below](docs/images/overlay.jpg)
 
 | Say "make a game", and the game runs | It asks before sending or deleting anything |
