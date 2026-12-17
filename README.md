@@ -3,6 +3,18 @@
 Bolo, aur Mac khud kaam kar de. Jarvis hamesha sunta hai, screen dekhta hai, aur mouse-keyboard se tumhare liye kaam karta hai.
 Video wale "Skydive" jaisa hi, par apne naam aur apni banayi artwork ke saath. Banaya: Ayush Kumar. Dimaag: Cerebras par Inkling aur Qwen (sabse tez), aur saath mein Claude (`claude-haiku-5-5`).
 
+![Screen ke upar Jarvis ka orb aur neeche kaale bubble mein jawab](docs/images/overlay.jpg)
+
+| Bolo "game banao", aur game wahi chal jaata hai | Bhejne ya delete karne se pehle poochta hai |
+| --- | --- |
+| ![Left mein code, right mein chalta hua stone paper scissors game](docs/images/game.png) | ![Allow aur Don't allow wala sawaal](docs/images/question.jpg) |
+
+| Chat | Settings |
+| --- | --- |
+| ![Jarvis ki window mein baat-cheet](docs/images/home.png) | ![Settings: shortcut, model, bhasha, memory](docs/images/settings.png) |
+
+Photo asli app ki hain, unme likhi baat-cheet example hai. Game Qwen ne Cerebras par banaya tha.
+
 ## Chalu karna
 
 0. Ek hi baar: `scripts/signing-setup.sh`, phir `scripts/build.sh`. Isse Jarvis ek local certificate se sign hota hai,
