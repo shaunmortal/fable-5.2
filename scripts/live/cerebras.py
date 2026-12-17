@@ -19,7 +19,7 @@ EFFORT = os.environ.get('CEREBRAS_EFFORT', 'none')
 URL = urlsplit(os.environ.get('CEREBRAS_URL', 'https://api.cerebras.ai'))
 IN_THOUSANDTHS = os.environ.get('CEREBRAS_POINTS', 'pixels') == 'thousandths'
 UNIT = 'thousandths of the screenshot, from 0 to 1000' if IN_THOUSANDTHS else 'screenshot pixels'
-MAX_OUTPUT = 8_000  # reserved from the rate limit before the answer starts, so not more than a page of HTML needs
+MAX_OUTPUT = int(os.environ.get('CEREBRAS_MAX', 8_000))  # reserved from the rate limit before the answer starts; a page of HTML needs about 4000
 LIMIT = 4.00
 SPENT = os.path.expanduser('~/.config/jarvis/cerebras-spent')
 PRICES = {'qwen-3.8-27b': (0.99, 1.49), 'inkling-2-small': (0.19, 1.50)}  # dollars per million tokens, in and out
@@ -48,8 +48,7 @@ COMPUTER = {
     'wait': ('Waits some seconds.', {'duration': NUMBER}, ['duration']),
 }
 # ponytail: the [x,y] marks inside `say` bubbles are text and stay as the model wrote them; convert them too if Jarvis moves over.
-# Without this Inkling often only names the work and waits, which costs a whole round trip.
-ADDED = {'task': ' Never call it alone: the first action itself must be in the same reply.'}
+LEFT_OUT = {'task'}  # Inkling often only names the work and then waits, which costs a whole round trip
 PLACES = ('coordinate', 'start_coordinate', 'region', 'frame')
 ENV_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.env')
 IDLE, LOCK = [], threading.Lock()  # open connections, kept because a new one costs most of a second
@@ -120,9 +119,10 @@ def function(name, description, parameters):
 def tools(given):
     out = []
     for tool in given:
+        if tool.get('name') in LEFT_OUT: continue
         if 'input_schema' in tool:
             schema = json.loads(json.dumps(tool['input_schema']).replace('screenshot pixels', UNIT))
-            out.append(function(tool['name'], tool['description'] + ADDED.get(tool['name'], ''), schema))
+            out.append(function(tool['name'], tool['description'], schema))
         else:
             out += [function(n, d, {'type': 'object', 'properties': p, 'required': r}) for n, (d, p, r) in COMPUTER.items()]
     return out
@@ -167,6 +167,10 @@ def translated(request):
             'max_completion_tokens': min(request.get('max_tokens') or 1, MAX_OUTPUT)}
     if request.get('tools'): body['tools'] = tools(request['tools'])
     return body, size
+
+
+def limits(answer):
+    return {k.lower(): v for k, v in answer.getheaders() if 'ratelimit' in k.lower() or k.lower() == 'retry-after'}
 
 
 def connect():
@@ -216,10 +220,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if answer.status != 200:
             BUDGET.add(-most)  # refused requests cost nothing
             problem = answer.read(4000).decode('utf8', 'replace'); link.close()
-            LOG.write(json.dumps({'at': round(started, 3), 'status': answer.status, 'error': problem}) + '\n')
+            LOG.write(json.dumps({'at': round(started, 3), 'status': answer.status, 'error': problem, 'limits': limits(answer)}) + '\n')
             return self.fail(answer.status, problem)
         self.send_response(200); self.send_header('content-type', 'text/event-stream'); self.end_headers()
-        info = {'at': round(started, 3), 'status': 200, 'model': MODEL, 'effort': EFFORT, 'blocks': []}
+        info = {'at': round(started, 3), 'status': 200, 'model': MODEL, 'effort': EFFORT, 'blocks': [], 'limits': limits(answer)}
         self.relay(answer, size, info, started)
         if used := info.get('usage'): BUDGET.add(cost(used['prompt_tokens'], used['completion_tokens']) - most)
         if answer.will_close: link.close()
