@@ -1,6 +1,6 @@
 # Jarvis
 
-**Fully built with Claude Fable 5.2**, in Claude Code.
+**Built with Claude Fable 5.2 and Claude Opus 5.5**, in Claude Code.
 
 Speak, and your Mac does the work. Jarvis always listens, looks at your screen, and works for you with the mouse and keyboard.
 Like the "Skydive" video, but with its own name. The icon is an orange star like Claude's, made by hand. Built by Ayush Kumar. Brain: Inkling and Qwen on Cerebras (the fastest), with Claude (`claude-haiku-5-5`) alongside.
